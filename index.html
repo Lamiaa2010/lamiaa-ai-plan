@@ -309,6 +309,8 @@ ul.exp li::before{content:""; flex:none; width:10px; height:10px; border-radius:
   border-radius:14px; padding:10px 6px; font-size:14px; font-weight:900}
 .dlbtn:active{transform:scale(.98)}
 .jtag{cursor:pointer; margin-top:4px}
+.pt-main{font-size:16.5px; font-weight:900; color:#0e5a72}
+.pt-kit{display:inline-block; margin-top:7px; background:#e8f6fb; color:#0e7fa8; border:1px solid #bfe6f2; border-radius:99px; padding:4px 18px; font-size:14px; font-weight:900}
 .dllinks{display:flex; gap:6px; margin-top:6px; justify-content:flex-end}
 .dllinks a{font-size:11.5px; font-weight:900; color:#0e7fa8; text-decoration:none; background:#e8f6fb;
   border:1px solid #bfe6f2; border-radius:8px; padding:3px 8px}
@@ -416,6 +418,10 @@ ul.exp li::before{content:""; flex:none; width:10px; height:10px; border-radius:
       <span class="lbl">رحلة إنجاز الخطة</span>
       <div class="pbar"><div id="pfill"></div></div>
       <span class="stars" id="pstars">☆ 0/30</span>
+    </div>
+    <div id="planTitleT2" style="display:none; text-align:center; margin:2px 0 14px">
+      <div class="pt-main">خطة توزيع منهج الذكاء الاصطناعي (الفصل الدراسي الثاني 1448هـ)</div>
+      <div class="pt-kit" id="planTitleKit">برمجة روبوت EV3</div>
     </div>
     <div class="grid" id="weekGrid"></div>
 
@@ -612,6 +618,7 @@ function setTab(t){
   tab = t;
   document.getElementById('tabEv3').classList.toggle('active', t==='ev3');
   document.getElementById('tabSpike').classList.toggle('active', t==='spike');
+  var pk2 = document.getElementById('planTitleKit'); if (pk2) pk2.textContent = t === 'ev3' ? 'برمجة روبوت EV3' : 'برمجة روبوت Spike Prime';
   renderGrid(); renderProgress();
 }
 function renderGrid(){
@@ -729,6 +736,8 @@ function setTerm(n){
   document.getElementById('term1wrap').style.display = 'block';
   document.getElementById('term2soon').style.display = 'none';
   var dk = document.getElementById('decksSection'); if (dk) dk.style.display = 'block';
+  var pt = document.getElementById('planTitleT2'); if (pt) pt.style.display = n === 2 ? 'block' : 'none';
+  var pk = document.getElementById('planTitleKit'); if (pk) pk.textContent = tab === 'ev3' ? 'برمجة روبوت EV3' : 'برمجة روبوت Spike Prime';
   try { done = JSON.parse(localStorage.getItem(storeKey()) || '{}'); } catch(e){ done = {}; }
   try { qdone = JSON.parse(localStorage.getItem(qKey()) || '{}'); } catch(e){ qdone = {}; }
   renderGrid();
