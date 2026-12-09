@@ -731,8 +731,11 @@ function setTerm(n){
   var dk = document.getElementById('decksSection'); if (dk) dk.style.display = 'block';
   try { done = JSON.parse(localStorage.getItem(storeKey()) || '{}'); } catch(e){ done = {}; }
   try { qdone = JSON.parse(localStorage.getItem(qKey()) || '{}'); } catch(e){ qdone = {}; }
-  renderGrid(); renderProgress(); renderIdates(); renderJourney(); renderBadges(); renderCert(); renderDecks();
+  renderGrid();
+  try { renderProgress(); renderIdates(); renderJourney(); renderBadges(); renderCert(); renderDecks(); } catch(e){}
+  try { history.replaceState(null, '', n === 2 ? '#t2' : '#t1'); } catch(e){}
 }
+if (location.hash === '#t2'){ setTerm(2); }
 // ================== المحتوى: الرحلة والاختبارات ==================
 function qKey(){ return term === 2 ? 'ai-plan-1448-quiz-t2' : 'ai-plan-1448-quiz'; }
 var qdone = {};
